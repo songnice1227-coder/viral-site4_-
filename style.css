@@ -1,0 +1,333 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #c8c8c8;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  font-family: 'DotGothic16', 'Apple SD Gothic Neo', sans-serif;
+}
+
+.game-container {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== 공통 ===== */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.name-badge {
+  background: #5BC97A;
+  color: white;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 5px;
+  display: inline-block;
+  letter-spacing: 0.5px;
+}
+
+.char-bubble {
+  background: #F5EFA8;
+  border-radius: 2px 18px 18px 18px;
+  padding: 12px 16px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #3a3a3a;
+}
+
+/* ===== ① 닉네임 화면 ===== */
+#nickname-screen {
+  background: #F7F2D8;
+}
+
+#nickname-char-area {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: visible;
+  background-color: #fdf9f0;
+}
+
+#nickname-char-img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  transform: translateX(-8%) translateY(8%);
+  transform-origin: bottom center;
+}
+
+#nickname-dialogue {
+  padding: 14px 18px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: white;
+}
+
+#nickname-input-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px 28px;
+  background: white;
+}
+
+.nickname-input {
+  width: 80%;
+  padding: 12px 16px;
+  border: 2px solid #ddd;
+  border-radius: 20px;
+  font-family: 'DotGothic16', monospace;
+  font-size: 16px;
+  outline: none;
+  color: #333;
+  transition: border-color 0.2s;
+}
+
+.nickname-input:focus {
+  border-color: #F2C93E;
+}
+
+.start-btn {
+  padding: 12px 20px;
+  background: #E8D87A;
+  border: 2.5px solid #333;
+  border-radius: 16px;
+  font-family: 'DotGothic16', monospace;
+  font-size: 16px;
+  color: #333;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.1s;
+  flex-shrink: 0;
+}
+
+.start-btn:active {
+  transform: scale(0.95);
+}
+
+/* 상단 자막 */
+#scene-title {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  color: white;
+  letter-spacing: 2px;
+  z-index: 10;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+#scene-title.hidden {
+  display: none;
+}
+
+/* ===== ② 게임 화면 ===== */
+#game-screen {
+  flex-direction: column;
+  background-image: url('images/배경사진1.png');
+  background-size: cover;
+  background-position: center top;
+  background-color: #fdf9f0;
+}
+
+/* 메인 영역: 위에 캐릭터, 아래에 버튼 */
+#main-area {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* 캐릭터 영역 — 위를 기준으로 상체 크게 */
+#character-side {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  background: transparent;
+}
+
+#character-img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  transform: translateX(-8%) translateY(12%);
+  transform-origin: bottom center;
+  display: block;
+  transition: opacity 0.3s;
+}
+
+/* 버튼 영역 — 대화창 안 2×2 그리드 (인트로 대사 후 등장) */
+#button-side {
+  display: none; /* JS에서 인트로 완료 후 grid로 전환 */
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 4px 0 8px;
+  background: transparent;
+}
+
+.choice-btn {
+  width: 100%;
+  padding: 16px 4px;
+  background: #E8D87A;
+  border: 2px solid #333;
+  border-radius: 16px;
+  font-family: 'DotGothic16', monospace;
+  font-size: 15px;
+  color: #3a3a3a;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: transform 0.1s, opacity 0.2s;
+}
+
+.choice-btn:active {
+  transform: scale(0.95);
+}
+
+.choice-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+}
+
+/* 하단 대화 영역 — 배경이 비쳐보이도록 반투명 */
+#dialogue-area {
+  flex: 0 0 auto;
+  padding: 10px 16px 14px;
+  background: rgba(255, 255, 255, 0.88);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 240px;
+}
+
+.bubble-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.bubble-row.hidden {
+  display: none;
+}
+
+.char-row {
+  align-items: flex-start;
+  max-width: 85%;
+  align-self: flex-start;
+}
+
+/* 탭 화살표 */
+.tap-arrow {
+  text-align: center;
+  font-size: 20px;
+  color: #C9A800;
+  cursor: pointer;
+  padding: 4px;
+  animation: bounce 1s ease-in-out infinite;
+  user-select: none;
+}
+
+.tap-arrow.hidden {
+  display: none;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(5px); }
+}
+
+/* 댓글 입력 영역 */
+.comment-area {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.comment-area.hidden {
+  display: none;
+}
+
+.comment-input {
+  flex: 1;
+  border: 2px solid #ddd;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-family: 'DotGothic16', monospace;
+  font-size: 13px;
+  resize: none;
+  height: 44px;
+  max-height: 88px;
+  outline: none;
+  line-height: 1.5;
+  color: #3a3a3a;
+  transition: border-color 0.2s;
+  overflow-y: auto;
+}
+
+.comment-input:focus {
+  border-color: #F2C93E;
+}
+
+.comment-submit {
+  background: #E8D87A;
+  border: 2px solid #333;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-family: 'DotGothic16', monospace;
+  font-size: 13px;
+  color: #333;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.1s;
+}
+
+.comment-submit:active {
+  transform: scale(0.95);
+}
+
+/* 페이드인 */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeInUp 0.2s ease-out forwards;
+}
